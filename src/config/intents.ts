@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconCircleCheck, IconHeartHandshake } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/anfrage-annehmen', label: { de: 'Anfrage annehmen', en: 'Accept request' }, icon: IconCircleCheck, description: 'Eine Adoptionsanfrage wird angenommen. Das Tier wird dadurch automatisch auf Reserviert gesetzt und erscheint so auf der Webseite.' },
+  { path: '/intents/tier-vermitteln', label: { de: 'Tier vermitteln', en: 'Complete adoption' }, icon: IconHeartHandshake, description: 'Ein reserviertes Tier wird als vermittelt gesetzt und verschwindet von der Webseite.' },
   // </custom:intents>
 ];
 
@@ -52,7 +55,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
