@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "tiere-webseite",
+      "component": "designed/TiereWebseite",
+      "title": "Tiere webseite",
+      "endpoints": [
+        {
+          "entity": "tiere",
+          "op": "list",
+          "fields": [
+            "name",
+            "tierart",
+            "rasse",
+            "geschlecht",
+            "alter_geschaetzt",
+            "foto",
+            "charakter",
+            "vertraeglich_kinder",
+            "vertraeglich_katzen",
+            "vertraeglich_hunden",
+            "vermittlungsstatus"
+          ],
+          "scope": "r.v_vermittlungsstatus in ['vermittelbar', 'reserviert']",
+          "scope_description": "Vermittlungsstatus ist eines von „Vermittelbar“, „Reserviert“"
+        }
+      ]
+    },
+    {
+      "slug": "adoptionsanfrage",
+      "component": "designed/Adoptionsanfrage",
+      "title": "Adoptionsanfrage",
+      "endpoints": [
+        {
+          "entity": "tiere",
+          "op": "list",
+          "fields": [
+            "name",
+            "foto",
+            "tierart",
+            "rasse",
+            "vermittlungsstatus"
+          ],
+          "scope": "r.v_vermittlungsstatus == 'vermittelbar'",
+          "scope_description": "Vermittlungsstatus ist „Vermittelbar“"
+        },
+        {
+          "entity": "adoptionsanfragen",
+          "op": "create",
+          "fields": [
+            "tier",
+            "vorname",
+            "nachname",
+            "telefon",
+            "email",
+            "wohnform",
+            "wohnung_gemietet",
+            "vermieter_erlaubnis",
+            "garten",
+            "andere_tiere",
+            "kinder_im_haushalt",
+            "kinder_alter",
+            "erfahrung",
+            "nachricht",
+            "datenschutz"
+          ],
+          "preset_fields": {
+            "anfragestatus": "neu"
+          }
+        }
+      ],
+      "link_param": {
+        "name": "tier",
+        "entity": "tiere",
+        "label_field": "name"
+      },
+      "door_per_record": true
+    }
+  ]
+}

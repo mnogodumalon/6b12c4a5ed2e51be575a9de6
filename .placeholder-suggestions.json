@@ -1,0 +1,21 @@
+{
+  "TiereDialog.tsx": {
+    "name": "z. B. Luna",
+    "tierart": "z. B. Hund, Katze",
+    "rasse": "z. B. Labrador",
+    "alter_geschaetzt": "z. B. ca. 3 Jahre",
+    "charakter": "Wie ist das Tier im Alltag?",
+    "tierarztbefunde": "Befunde und Impfungen eintragen"
+  },
+  "AdoptionsanfragenDialog.tsx": {
+    "tier": "Welches Tier?",
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "email": "z. B. anna.mueller@beispiel.de",
+    "andere_tiere": "Welche Tiere leben bei Ihnen?",
+    "kinder_alter": "z. B. 4 und 9",
+    "erfahrung": "Welche Erfahrung haben Sie?",
+    "nachricht": "Was möchten Sie uns mitteilen?",
+    "interne_notizen": "Notizen für das Team"
+  }
+}

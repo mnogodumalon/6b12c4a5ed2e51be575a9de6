@@ -1,0 +1,30 @@
+{
+  "pages": {
+    "en": {
+      "Alles ruhig im Tierheim.": "All quiet at the shelter.",
+      "Als vermittelt abschließen": "Mark as adopted",
+      "Anfrage annehmen": "Accept request",
+      "Anfrage ansehen": "View request",
+      "Anfragen pro Tier": "Requests per animal",
+      "Anfrageseite für {0} — für den Zettel am Zwinger.": "Request page for {0} — for the sign at the kennel.",
+      "Annehmen": "Accept",
+      "Besuche vereinbart": "Visits scheduled",
+      "Keine offenen Anfragen.": "No open requests.",
+      "Link & QR-Code pro Tier": "Link & QR code per animal",
+      "Neues Tier": "New animal",
+      "Noch kein Besuch vereinbart — {0} neue Anfragen warten.": "No visit scheduled yet — {0} new requests waiting.",
+      "Noch kein Besuch vereinbart.": "No visit scheduled yet.",
+      "Sobald ein Tier vermittelbar ist, bekommt es hier seinen QR-Code für den Zwinger.": "As soon as an animal is adoptable, it will get its QR code here for the kennel.",
+      "Tiere mit offenen Anfragen": "Animals with open requests",
+      "Tierliste für die Webseite": "Animal list for the website",
+      "Vermittelbar ohne Anfrage": "Adoptable without request",
+      "Vermitteln": "Adopt out",
+      "haben neue Adoptionsanfragen gestellt.": "have submitted new adoption requests.",
+      "hat eine neue Adoptionsanfrage gestellt.": "has submitted a new adoption request.",
+      "{0} ist reserviert und wartet auf die Vermittlung.": "{0} is reserved and awaiting adoption.",
+      "{0} möchte ein Tier aufnehmen — neue Anfragen warten auf dich.": "{0} wants to take in an animal — new requests are waiting for you.",
+      "{0} sucht noch ein Zuhause.": "{0} is still looking for a home."
+    }
+  },
+  "v": 1
+}

@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "Tiere": {
+      "placeholders_set": 6,
+      "defaults_keys": [
+        "vermittlungsstatus"
+      ],
+      "computed_keys": [],
+      "reason": "Stammdaten ohne numerische Felder oder Datumspaare, daher keine Formeln."
+    },
+    "Adoptionsanfragen": {
+      "placeholders_set": 9,
+      "defaults_keys": [
+        "anfragestatus"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Anfrage keine numerischen Felder oder Datumspaare enthält."
+    }
+  }
+}
