@@ -244,10 +244,96 @@ export interface DisplayDesign {
   refs?: Record<string, { entity: string; title: string }>;
   /** on a page opened for ONE record of its link: the list's reference to that record — only its rows are shown */
   per?: string;
+  /** narrowed by the visitor's choice (`answer:` in the plan): the list's reference `via` must name the record chosen
+   *  in the entry's field `on` (`label` its name) — before the choice the block waits and says so */
+  by?: { via: string; on: string; label: string };
 }
 
 /** slug → the page's display lists, in the plan's order. Empty when no page has one. */
 export const DISPLAYS: Record<string, Array<{ entity: string; design: DisplayDesign }>> = {};
+
+/**
+ * A designed page as an ORDERED SECTION LIST (A2a of the sections draft, `docs/public-pages/ABSCHNITTE-ENTWURF.md`):
+ * the page's parts in drawing order — `DesignedPage` draws the page by it. The words stay in the maps above.
+ */
+export interface PageSection {
+  type: 'custom' | 'overview' | 'subject' | 'pick' | 'fields' | 'children' | 'period' | 'preview' | 'vote' | 'entries' | 'records' | 'review';
+  /** the entity the section reads */
+  source?: string;
+  /** records: directory | display · fields: main | parent */
+  role?: string;
+  /** fields in steps: what the step asks and its number (1-based) — the entry hook's steps are these */
+  fields?: string[];
+  step?: number;
+  /** custom: the agent block's id, kind and place */
+  id?: string;
+  kind?: 'input' | 'display';
+  place?: 'before' | 'after';
+  /** custom display (A5, any page): the lists it shows — the page reads them through its door */
+  uses?: string[];
+}
+
+/** slug → the page's sections, in drawing order. Empty when no page is designed. */
+export const PAGE_SECTIONS: Record<string, PageSection[]> = {
+  "tiere-webseite": [
+    {
+      "type": "records",
+      "source": "tiere",
+      "role": "directory"
+    }
+  ],
+  "adoptionsanfrage": [
+    {
+      "type": "fields",
+      "source": "adoptionsanfragen",
+      "role": "main",
+      "fields": [
+        "vorname",
+        "nachname",
+        "telefon",
+        "email"
+      ],
+      "step": 1
+    },
+    {
+      "type": "fields",
+      "source": "adoptionsanfragen",
+      "role": "main",
+      "fields": [
+        "wohnform",
+        "wohnung_gemietet",
+        "vermieter_erlaubnis",
+        "garten"
+      ],
+      "step": 2
+    },
+    {
+      "type": "fields",
+      "source": "adoptionsanfragen",
+      "role": "main",
+      "fields": [
+        "andere_tiere",
+        "kinder_im_haushalt",
+        "kinder_alter"
+      ],
+      "step": 3
+    },
+    {
+      "type": "fields",
+      "source": "adoptionsanfragen",
+      "role": "main",
+      "fields": [
+        "erfahrung",
+        "nachricht",
+        "datenschutz"
+      ],
+      "step": 4
+    },
+    {
+      "type": "review"
+    }
+  ]
+};
 
 /** slug → the page's blocks, in drawing order. */
 const MAIN_BLOCKS: Record<string, DesignBlock[]> = {

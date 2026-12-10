@@ -71,6 +71,18 @@ export const PAGES: Record<string, PageSpec> = {
         "entity": "adoptionsanfragen",
         "fields": [
           {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "garten",
+            "required": false
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
             "key": "vorname",
             "required": true
           },
@@ -79,49 +91,23 @@ export const PAGES: Record<string, PageSpec> = {
             "required": true
           },
           {
-            "key": "telefon",
-            "required": true
-          },
-          {
-            "key": "email",
-            "required": true
-          },
-          {
             "key": "wohnform",
             "required": true
           },
           {
-            "key": "wohnung_gemietet",
-            "required": false,
-            "when": {
-              "field": "wohnform",
-              "values": [
-                "wohnung"
-              ],
-              "op": "in"
-            }
-          },
-          {
-            "key": "vermieter_erlaubnis",
-            "required": false,
-            "when": {
-              "field": "wohnung_gemietet",
-              "values": [
-                "true"
-              ],
-              "op": "in"
-            }
-          },
-          {
-            "key": "garten",
+            "key": "erfahrung",
             "required": false
+          },
+          {
+            "key": "nachricht",
+            "required": false
+          },
+          {
+            "key": "datenschutz",
+            "required": true
           },
           {
             "key": "andere_tiere",
-            "required": false
-          },
-          {
-            "key": "kinder_im_haushalt",
             "required": false
           },
           {
@@ -136,16 +122,30 @@ export const PAGES: Record<string, PageSpec> = {
             }
           },
           {
-            "key": "erfahrung",
+            "key": "wohnung_gemietet",
+            "required": false,
+            "when": {
+              "field": "wohnform",
+              "values": [
+                "wohnung"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "kinder_im_haushalt",
             "required": false
           },
           {
-            "key": "nachricht",
-            "required": false
-          },
-          {
-            "key": "datenschutz",
-            "required": true
+            "key": "vermieter_erlaubnis",
+            "required": false,
+            "when": {
+              "field": "wohnung_gemietet",
+              "values": [
+                "true"
+              ],
+              "op": "in"
+            }
           }
         ],
         "systemFields": [],

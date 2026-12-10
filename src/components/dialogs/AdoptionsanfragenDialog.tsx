@@ -357,7 +357,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="tier">{labelFor('tier')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="tier"
-          placeholder="Welches Tier?"
+          placeholder=""
           items={tiereListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('tiere', r.fields as Record<string, unknown>) || r.record_id,
@@ -377,7 +377,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="vorname">{labelFor('vorname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, vorname: e.target.value }))}
           required
@@ -392,7 +392,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="nachname">{labelFor('nachname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="nachname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, nachname: e.target.value }))}
           required
@@ -426,7 +426,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
           id="email"
           type="email"
           inputMode="email"
-          placeholder="z. B. anna.mueller@beispiel.de"
+          placeholder=""
           value={fields.email ?? ''}
           onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
           required
@@ -516,7 +516,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="andere_tiere">{labelFor('andere_tiere')}</Label>
         <Textarea
           id="andere_tiere"
-          placeholder="Welche Tiere leben bei Ihnen?"
+          placeholder=""
           value={fields.andere_tiere ?? ''}
           onChange={e => setFields(f => ({ ...f, andere_tiere: e.target.value }))}
           rows={3}
@@ -541,7 +541,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="kinder_alter">{labelFor('kinder_alter')}</Label>
         <Input
           id="kinder_alter"
-          placeholder="z. B. 4 und 9"
+          placeholder=""
           value={fields.kinder_alter ?? ''}
           onChange={e => setFields(f => ({ ...f, kinder_alter: e.target.value }))}
         />
@@ -552,7 +552,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="erfahrung">{labelFor('erfahrung')}</Label>
         <Textarea
           id="erfahrung"
-          placeholder="Welche Erfahrung haben Sie?"
+          placeholder=""
           value={fields.erfahrung ?? ''}
           onChange={e => setFields(f => ({ ...f, erfahrung: e.target.value }))}
           rows={3}
@@ -564,7 +564,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="nachricht">{labelFor('nachricht')}</Label>
         <Textarea
           id="nachricht"
-          placeholder="Was möchten Sie uns mitteilen?"
+          placeholder=""
           value={fields.nachricht ?? ''}
           onChange={e => setFields(f => ({ ...f, nachricht: e.target.value }))}
           rows={3}
@@ -664,7 +664,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
         <Label htmlFor="interne_notizen">{labelFor('interne_notizen')}</Label>
         <Textarea
           id="interne_notizen"
-          placeholder="Notizen für das Team"
+          placeholder=""
           value={fields.interne_notizen ?? ''}
           onChange={e => setFields(f => ({ ...f, interne_notizen: e.target.value }))}
           rows={3}
@@ -821,7 +821,7 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -840,11 +840,11 @@ export function AdoptionsanfragenDialog({ open, onClose, onSubmit, defaultValues
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

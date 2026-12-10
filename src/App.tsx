@@ -18,6 +18,10 @@ const PublicPageFields = lazy(() => import('@/pages/PublicPageFields'));
 const IntentFields = lazy(() => import('@/pages/IntentFields'));
 const IntentsAdmin = lazy(() => import('@/pages/IntentsAdmin'));
 const AppMap = lazy(() => import('@/pages/AppMap'));
+// Workbench sections (PLAN C2, O6): ReWe page widget + la-dock, the Klar elements come from the embeds.
+const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
+const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
+const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
 const IntentAnfrageAnnehmenPage = lazy(() => import('@/pages/intents/AnfrageAnnehmenPage'));
 import { DashboardSkeleton } from '@/components/DashboardStates';
@@ -110,6 +114,12 @@ export default function App() {
                 <Route path="verwaltung/ablaeufe/:slug/felder" element={<IntentFields />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 <Route path="verwaltung/oeffentliche-seiten/:slug/felder" element={<PublicPageFields />} />
+                <Route path="werkzeuge" element={<ToolsPage />} />
+                <Route path="werkzeuge/:appId/:identifier" element={<ToolsPage />} />
+                <Route path="werkzeuge/:appId/:identifier/:tab" element={<ToolsPage />} />
+                <Route path="dateien" element={<FilesPage />} />
+                <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
+                <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
                 <Route path="intents/anfrage-annehmen" element={<Suspense fallback={<DashboardSkeleton />}><IntentAnfrageAnnehmenPage /></Suspense>} />
                 <Route path="intents/tier-vermitteln" element={<Suspense fallback={<DashboardSkeleton />}><IntentTierVermittelnPage /></Suspense>} />

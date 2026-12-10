@@ -50,24 +50,39 @@
           "op": "create",
           "fields": [
             "tier",
+            "email",
+            "garten",
+            "telefon",
             "vorname",
             "nachname",
-            "telefon",
-            "email",
             "wohnform",
-            "wohnung_gemietet",
-            "vermieter_erlaubnis",
-            "garten",
-            "andere_tiere",
-            "kinder_im_haushalt",
-            "kinder_alter",
             "erfahrung",
             "nachricht",
-            "datenschutz"
+            "datenschutz",
+            "andere_tiere",
+            "kinder_alter",
+            "wohnung_gemietet",
+            "kinder_im_haushalt",
+            "vermieter_erlaubnis"
           ],
           "preset_fields": {
             "anfragestatus": "neu"
-          }
+          },
+          "typed": [
+            "email",
+            "garten",
+            "telefon",
+            "vorname",
+            "wohnform",
+            "erfahrung",
+            "nachricht",
+            "datenschutz",
+            "andere_tiere",
+            "kinder_alter",
+            "wohnung_gemietet",
+            "kinder_im_haushalt",
+            "vermieter_erlaubnis"
+          ]
         }
       ],
       "link_param": {

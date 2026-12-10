@@ -336,7 +336,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
         <Label htmlFor="name">{labelFor('name')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="name"
-          placeholder="z. B. Luna"
+          placeholder=""
           value={fields.name ?? ''}
           onChange={e => setFields(f => ({ ...f, name: e.target.value }))}
           required
@@ -353,7 +353,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
           value={lookupKey(fields.tierart) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, tierart: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="tierart" className="max-sm:h-11"><SelectValue placeholder="z. B. Hund, Katze" /></SelectTrigger>
+          <SelectTrigger id="tierart" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
             <SelectItem value="hund">{lookupLabel('tiere', 'tierart', 'hund') ?? 'Hund'}</SelectItem>
@@ -374,7 +374,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
         <Label htmlFor="rasse">{labelFor('rasse')}</Label>
         <Input
           id="rasse"
-          placeholder="z. B. Labrador"
+          placeholder=""
           value={fields.rasse ?? ''}
           onChange={e => setFields(f => ({ ...f, rasse: e.target.value }))}
         />
@@ -431,7 +431,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
         <Label htmlFor="alter_geschaetzt">{labelFor('alter_geschaetzt')}</Label>
         <Input
           id="alter_geschaetzt"
-          placeholder="z. B. ca. 3 Jahre"
+          placeholder=""
           value={fields.alter_geschaetzt ?? ''}
           onChange={e => setFields(f => ({ ...f, alter_geschaetzt: e.target.value }))}
         />
@@ -512,7 +512,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
         <Label htmlFor="charakter">{labelFor('charakter')}</Label>
         <Textarea
           id="charakter"
-          placeholder="Wie ist das Tier im Alltag?"
+          placeholder=""
           value={fields.charakter ?? ''}
           onChange={e => setFields(f => ({ ...f, charakter: e.target.value }))}
           rows={3}
@@ -671,7 +671,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
         <Label htmlFor="tierarztbefunde">{labelFor('tierarztbefunde')}</Label>
         <Textarea
           id="tierarztbefunde"
-          placeholder="Befunde und Impfungen eintragen"
+          placeholder=""
           value={fields.tierarztbefunde ?? ''}
           onChange={e => setFields(f => ({ ...f, tierarztbefunde: e.target.value }))}
           rows={3}
@@ -828,7 +828,7 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -847,11 +847,11 @@ export function TiereDialog({ open, onClose, onSubmit, defaultValues, recordId, 
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

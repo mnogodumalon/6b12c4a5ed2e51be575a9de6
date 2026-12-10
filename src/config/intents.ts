@@ -43,8 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/anfrage-annehmen', label: { de: 'Anfrage annehmen', en: 'Accept request' }, icon: IconCircleCheck, description: 'Eine Adoptionsanfrage wird angenommen. Das Tier wird dadurch automatisch auf Reserviert gesetzt und erscheint so auf der Webseite.' },
-  { path: '/intents/tier-vermitteln', label: { de: 'Tier vermitteln', en: 'Complete adoption' }, icon: IconHeartHandshake, description: 'Ein reserviertes Tier wird als vermittelt gesetzt und verschwindet von der Webseite.' },
+  { path: '/intents/anfrage-annehmen', label: { de: 'Anfrage annehmen', en: 'Accept request' }, icon: IconCircleCheck, description: { de: 'Eine Adoptionsanfrage wird angenommen. Das Tier wird dadurch automatisch auf Reserviert gesetzt und erscheint so auf der Webseite.', en: 'An adoption request is accepted. This automatically sets the animal to Reserved and shows it that way on the website.' } },
+  { path: '/intents/tier-vermitteln', label: { de: 'Tier vermitteln', en: 'Complete adoption' }, icon: IconHeartHandshake, description: { de: 'Ein reserviertes Tier wird als vermittelt gesetzt und verschwindet von der Webseite.', en: 'A reserved animal is set to adopted and disappears from the website.' } },
   // </custom:intents>
 ];
 
@@ -64,5 +64,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-04T13:50:06+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;
